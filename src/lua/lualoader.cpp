@@ -30,6 +30,15 @@ static int include(lua_State*) {
 	return 0;
 }
 
+static int log(lua_State*) {
+	glt::ssdk::ILuaInterface* lua = glt::ssdk::g_clientluainterface;
+
+	const char* text = lua->CheckString(-1);
+
+	glt::GetLogger()->info(text);
+	return 0;
+}
+
 void glt::lua::RunLua(ssdk::ILuaInterface* lua, const std::string& identifier, const std::string& code,
 	const std::string& gfilename, const std::string& gcode) {
 
@@ -90,6 +99,10 @@ void glt::lua::CreateEnvironment(ssdk::ILuaInterface* lua, const std::string& fi
 
 		lua->PushCFunction(include);
 		lua->SetField(-2, "include");
+
+		lua->PushCFunction(log);
+		lua->SetField(-2, "log");
+
 	lua->SetField(-2, "gluasteal");
 
 	lua->CreateTable(); // env metatable
